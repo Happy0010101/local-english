@@ -533,7 +533,7 @@ async function send(textIn){
   if(r.scene_status==='done'){st.done=true;summary()}
  }catch(e){
   busy=false;if(early)st.hist.pop();st.hist.pop();$('box').value=text;drawAll();
-  status(e?.code==='rate_limited'?'Too many requests just now. Wait a moment, then send again.':e?.code==='not_connected'?'Connect an AI first. 请先连接 AI。':e?.code==='bad_key'||e?.code==='no_balance'?ERR[e.code]:e?.code==='access_code'?'Enter the access code in Settings. 请在设置里输入访问码。':e?.code==='upstream_error'||e?.code==='upstream_unreachable'?'The AI model didn\'t answer. Check the API key, model name and balance. 模型没有回应，请检查 API key、模型名和余额。':'Something went wrong. Your line is back in the box: press Send to try again.');
+  status(e?.code==='rate_limited'?'Too many requests just now. Wait a moment, then send again.':e?.code==='cors'?ERR.cors:e?.code==='not_connected'?'Connect an AI first. 请先连接 AI。':e?.code==='bad_key'||e?.code==='no_balance'?ERR[e.code]:e?.code==='access_code'?'Enter the access code in Settings. 请在设置里输入访问码。':e?.code==='upstream_error'||e?.code==='upstream_unreachable'?'The AI model didn\'t answer. Check the API key, model name and balance. 模型没有回应，请检查 API key、模型名和余额。':'Something went wrong. Your line is back in the box: press Send to try again.');
  }
 }
 
@@ -593,14 +593,42 @@ function aiState(){
  else{b.textContent='Connect AI · 连接 AI';b.className='chip aib off'}
  $('codeRow').hidden=!(API.cfg.server&&API.cfg.server.needsCode&&!(o&&o.key));
 }
+const BUILTIN=[
+ {id:'openrouter',name:'OpenRouter',base:'https://openrouter.ai/api/v1',model:'deepseek/deepseek-chat',keyPage:'https://openrouter.ai/settings/keys',oauth:true},
+ {id:'deepseek',name:'DeepSeek',base:'https://api.deepseek.com',model:'deepseek-flash',keyPage:'https://platform.deepseek.com/api_keys'},
+ {id:'doubao',name:'豆包 Doubao',base:'https://ark.cn-beijing.volces.com/api/v3',model:'',keyPage:'https://console.volcengine.com/ark',needsModel:true},
+ {id:'qwen',name:'通义千问 Qwen',base:'https://dashscope.aliyuncs.com/compatible-mode/v1',model:'qwen-plus',keyPage:'https://bailian.console.aliyun.com/'},
+ {id:'kimi',name:'Kimi',base:'https://api.moonshot.cn/v1',model:'',keyPage:'https://platform.moonshot.cn/console/api-keys',needsModel:true},
+ {id:'zhipu',name:'智谱 GLM',base:'https://open.bigmodel.cn/api/paas/v4',model:'',keyPage:'https://open.bigmodel.cn/usercenter/apikeys',needsModel:true}];
+// Direct mode: no server (e.g. GitHub Pages). The browser talks to the AI provider itself.
+function directFetch(o,body){
+ const p=BUILTIN.find(x=>x.id===o.provider);const h={'Content-Type':'application/json',Authorization:'Bearer '+o.key};
+ if(o.provider==='openrouter'){h['HTTP-Referer']=location.origin;h['X-Title']='Local English'}
+ return fetch(p.base+'/chat/completions',{method:'POST',headers:h,body:JSON.stringify({model:o.model,temperature:0.7,...body})});
+}
+const codeOf=st=>st===401||st===403?'bad_key':st===402?'no_balance':st===404?'bad_model':'upstream_error';
+async function streamDirect(p,onText){
+ let r;try{r=await directFetch(API.own,{stream:true,max_tokens:900,messages:[{role:'user',content:p}]})}catch{const e=new Error('cors');e.code='cors';throw e}
+ if(!r.ok){const e=new Error('http');e.code=codeOf(r.status);throw e}
+ const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='';
+ for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+  while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(d==='[DONE]')continue;
+   try{const t=JSON.parse(d).choices?.[0]?.delta?.content;if(t){text+=t;onText?.({text})}}catch{}}}
+ return {text};
+}
+async function testDirect(o){
+ try{const r=await directFetch(o,{max_tokens:20,messages:[{role:'user',content:'Reply with the single word OK.'}]});return r.ok?{ok:true}:{ok:false,error:codeOf(r.status),status:r.status}}
+ catch{return {ok:false,error:'cors'}}
+}
 async function streamChat(p,{onText}){
+ if(API.direct){if(!API.own?.key){const e=new Error('nc');e.code='not_connected';throw e}return streamDirect(p,onText)}
  const r=await fetch('api/chat',{method:'POST',headers:{'Content-Type':'application/json','x-access-code':API.code},body:JSON.stringify({prompt:p,own:API.own&&API.own.key?API.own:null})});
  if(!r.ok){let e={};try{e=await r.json()}catch{}const err=new Error(e.error||'http_'+r.status);err.code=e.error||'http';throw err}
  const rd=r.body.getReader(),dec=new TextDecoder();let text='';
  for(;;){const {done,value}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});onText?.({text})}
  return {text};
 }
-const ERR={bad_key:'This key was rejected. Check you copied all of it. key 不对，请检查是否复制完整。',no_balance:'The account has no balance. Top up on the provider\'s site. 余额不足，请先去官网充值。',bad_model:'Model name not found. Check the model ID. 找不到这个模型，请检查模型名。',no_model:'Enter the model ID. 请填写模型名。',upstream_unreachable:'Can\'t reach this AI service from here. 连不上这个 AI 服务。',upstream_error:'The AI service returned an error. Try again later. AI 服务出错，请稍后再试。',rate_limited:'Too many tries. Wait a bit. 太频繁了，请稍等。'};
+const ERR={cors:'Your browser couldn\'t reach this AI service directly. Try OpenRouter, or use the server version. 浏览器无法直接连接这个 AI 服务，请试试 OpenRouter，或使用服务器版。',bad_key:'This key was rejected. Check you copied all of it. key 不对，请检查是否复制完整。',no_balance:'The account has no balance. Top up on the provider\'s site. 余额不足，请先去官网充值。',bad_model:'Model name not found. Check the model ID. 找不到这个模型，请检查模型名。',no_model:'Enter the model ID. 请填写模型名。',upstream_unreachable:'Can\'t reach this AI service from here. 连不上这个 AI 服务。',upstream_error:'The AI service returned an error. Try again later. AI 服务出错，请稍后再试。',rate_limited:'Too many tries. Wait a bit. 太频繁了，请稍等。'};
 function openConnect(id,note){
  openSheet('Connect your AI · 连接你的 AI',body=>{
   if(!id){
@@ -635,7 +663,7 @@ function openConnect(id,note){
     if(!o.key){msg.className='msg2 bad';msg.textContent='Paste your key first. 请先粘贴 key。';return}
     if(!o.model){msg.className='msg2 bad';msg.textContent=ERR.no_model;return}
     test.disabled=true;msg.className='msg2';msg.textContent='Testing… 测试中…';
-    try{const r=await fetch('api/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({own:o})});const j=await r.json();
+    try{const j=API.direct?await testDirect(o):await (await fetch('api/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({own:o})})).json();
      if(j.ok){saveOwn(o);msg.className='msg2 ok';msg.textContent='Connected ✓ 已连接，可以开始练了！';setTimeout(closeSheet,900)}
      else{msg.className='msg2 bad';msg.textContent=ERR[j.error]||('Error '+(j.status||''))}
     }catch{msg.className='msg2 bad';msg.textContent='Can\'t reach the server. 连不上服务器。'}
@@ -659,7 +687,7 @@ async function finishOAuth(){
  history.replaceState(null,'',location.pathname);
  if(!pk){status('Connection expired. Try Connect AI again. 授权已过期，请重新连接。');return}
  status('Connecting to OpenRouter… 正在连接…');
- try{const r=await fetch('api/openrouter-exchange',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,verifier:pk.v})});const j=await r.json();
+ try{const r=API.direct?await fetch('https://openrouter.ai/api/v1/auth/keys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,code_verifier:pk.v,code_challenge_method:'S256'})}):await fetch('api/openrouter-exchange',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,verifier:pk.v})});const j=await r.json();
   if(j.key){saveOwn({provider:'openrouter',key:j.key,model:pk.model||P('openrouter')?.model});status('Connected to OpenRouter ✓ 已连接，可以开始练了！')}
   else status('OpenRouter connection failed. Try again. 连接失败，请重试。')}
  catch{status('OpenRouter connection failed. Try again. 连接失败，请重试。')}
@@ -675,7 +703,7 @@ function makeDict(){
  return{start(){want=true;make();try{rec.start();return Promise.resolve()}catch(e){want=false;return Promise.reject(e)}},stop(){want=false;try{rec?.stop()}catch{}return Promise.resolve()},onState:f=>{cs=f},onPartial:f=>{cp=f},onFinal:f=>{cf=f}};
 }
 (async()=>{
- try{const r=await fetch('api/config');API.cfg=await r.json()}catch{status('Can\'t reach the server. Is node server.js running? 连不上服务器，请确认 node server.js 正在运行。')}
+ try{const r=await fetch('api/config');if(!r.ok)throw 0;API.cfg=await r.json()}catch{API.direct=true;API.cfg={presets:BUILTIN,server:null}}
  $('aiBtn').onclick=()=>openConnect();
  $('code').oninput=()=>{API.code=$('code').value.trim();try{localStorage.setItem('le-code',API.code)}catch{}};$('code').value=API.code;
  aiState();await finishOAuth();

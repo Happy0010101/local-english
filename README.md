@@ -1,5 +1,7 @@
 # Local English · 独立版（用户自带 AI）
 
+**在线试用：https://happy0010101.github.io/local-english/**（GitHub Pages 版，无需安装；推荐用 OpenRouter 一键连接）
+
 和 Claude 里的版本功能一样：13 个澳新城市、78 个场景、中英对照的实时纠错、说完自动发送。
 区别是：**每个用户用自己的 AI 账号**（DeepSeek / 豆包 / 通义千问 / Kimi / 智谱 / OpenRouter），不需要 Claude 账号，在国内也能用，也不会消耗你的额度。
 
@@ -55,6 +57,7 @@ node server.js
 | --- | --- |
 | `server.js` | 后台：提供网页，把对话转发给用户连接的模型（只允许官方地址，流式返回），处理 OpenRouter 一键授权 |
 | `public/index.html` | 前端页面：界面、场景、纠错面板、"连接 AI"页面 |
+| `docs/index.html` | GitHub Pages 用的同一个页面（没有后台时，浏览器直接连接 AI） |
 | `.env.example` | 可选配置：只有你想替访客付费时才需要 |
 
 想增加新的 AI 服务，在 `server.js` 顶部的 `PRESETS` 里加一行即可（任何兼容 OpenAI 格式的服务都行）。
