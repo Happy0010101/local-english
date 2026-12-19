@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local English</title>
+<meta name="claude:search" content="A hands-free voice speaking-practice app for everyday Australian and New Zealand English. The learner picks a city such as Sydney, Melbourne, Hobart, Auckland or Wellington and one of sixteen scenes like ordering coffee, catching the bus, a noisy pub or a job interview, then talks to an AI local who sometimes mishears like a real person. Three-column app: scene list, chat with a big round mic button, and a coach panel of corrections in English with Chinese side by side. Similar to a role-play conversation tutor.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f8,#081219);--panel:light-dark(#ffffff,#0f1d28);--ink:light-dark(#0f1f2b,#e6edf2);--soft:light-dark(#5d6e7b,#93a5b3);--line:light-dark(#e1e8ed,#1f3243);--sea:light-dark(#0a5c8a,#4fb0e6);--deep:light-dark(#073b5a,#0a2a3f);--onsea:#fff;--seabg:light-dark(#e6f1f8,#11293b);--coral:light-dark(#e5482a,#ff7656);--coralbg:light-dark(#fdece7,#351b14);--gold:light-dark(#b87500,#f0b445);--goldbg:light-dark(#fdf3e1,#33260f);--leaf:light-dark(#18804d,#4cc98a);--leafbg:light-dark(#e7f5ee,#10301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;overflow-x:clip}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:8px}
+select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px;font-size:15px}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:600}
+.chip:hover{border-color:var(--sea)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:var(--onsea);position:relative;overflow:hidden}
+.top .in{max-width:1400px;margin:0 auto;padding:18px 20px 16px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;position:relative}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.brand h1{font-size:26px;line-height:1.05;font-weight:800;margin:0}
+.brand p{margin:2px 0 0;font-size:14px;opacity:.75}
+.cities{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cities .ctry{font-size:12px;font-weight:600;opacity:.6;margin:0 2px 0 8px}
+.cities button{min-height:36px;padding:0 13px;border-radius:999px;color:var(--onsea);font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.22)}
+.cities button:hover{border-color:rgba(255,255,255,.6)}
+.cities button[aria-pressed=true]{background:#fff;color:#073b5a;border-color:#fff}
+.cityb{min-height:46px;padding:0 18px;border-radius:999px;background:#fff;color:#073b5a;font-weight:800;font-size:16px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.cityb i{font-style:normal;font-weight:600;opacity:.65}
+.cityb .chev{font-size:12px;opacity:.6}
+.waves{position:absolute;left:0;bottom:0;width:100%;height:60%;pointer-events:none;opacity:.18}
+</style>
+<header class="top">
+  <svg class="waves" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 Q150 50 300 80 T600 80 T900 80 T1200 80 V120 H0Z" fill="#4fb0e6"/><path d="M0 96 Q150 70 300 96 T600 96 T900 96 T1200 96 V120 H0Z" fill="#4fb0e6"/></svg>
+  <div class="in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg width="44" height="44" viewBox="70 40 140 140"><rect x="70" y="40" width="140" height="140" rx="32" fill="#ff7656"/><circle cx="102" cy="88" r="22" fill="#8e9aa6"/><circle cx="102" cy="88" r="12" fill="#f6b6b0"/><circle cx="178" cy="88" r="22" fill="#8e9aa6"/><circle cx="178" cy="88" r="12" fill="#f6b6b0"/><ellipse cx="140" cy="118" rx="44" ry="40" fill="#a9b4be"/><ellipse cx="140" cy="134" rx="26" ry="20" fill="#e9eef2"/><circle cx="122" cy="110" r="5" fill="#1f2a33"/><circle cx="158" cy="110" r="5" fill="#1f2a33"/><circle cx="124" cy="108" r="1.6" fill="#fff"/><circle cx="160" cy="108" r="1.6" fill="#fff"/><ellipse cx="140" cy="124" rx="11" ry="14" fill="#2b3640"/><path d="M131 142 Q140 149 149 142" fill="none" stroke="#2b3640" stroke-width="2.5" stroke-linecap="round"/><circle cx="112" cy="128" r="5" fill="#f6b6b0"/><circle cx="168" cy="128" r="5" fill="#f6b6b0"/></svg></div>
+      <div><h1>Local English</h1><p>Talk like a local in Australia and New Zealand</p></div>
+    </div>
+    <button class="cityb" id="cityBtn" aria-label="Choose a city"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="cityName">Sydney</span><i id="cityZh">悉尼</i><span class="chev">▾</span></button>
+  </div>
+</header>
+
+<style>
+.app{max-width:1400px;margin:0 auto;padding:20px;display:grid;grid-template-columns:250px minmax(0,1fr) 360px;gap:20px;align-items:start}
+@media(max-width:1180px){.app{grid-template-columns:minmax(0,1fr) 340px}.cats{grid-column:1/-1}}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr);padding:12px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.cats{padding:16px}
+.cats h2{font-size:18px;margin:0;font-weight:800}
+.cats>p{font-size:13px;color:var(--soft);margin:2px 0 12px}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.tile{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);min-height:58px;width:100%}
+.tile:hover{border-color:var(--sea)}
+.tile[aria-current=true]{border-color:var(--sea);background:var(--seabg)}
+.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;flex:none}
+.tx b{display:block;font-size:16px;line-height:1.25}
+.tx span{font-size:12px;color:var(--soft)}
+@media(max-width:1180px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:8px 10px;gap:8px}.ic{width:32px;height:32px;font-size:15px}}
+.zhs{margin:2px 0 0;font-size:16px;font-weight:600;color:var(--sea)}
+.scat{font-size:12px;font-weight:600;margin:0 0 2px}
+</style>
+<div class="app">
+<nav class="card cats" aria-label="Topics"><h2>Topics · 话题</h2><p>Tap a topic to pick a scene. 点分类选场景。</p><div class="tiles" id="tiles"></div></nav>
+
+<style>
+.talk{display:flex;flex-direction:column;overflow:hidden}
+.shead{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.shead .t{margin-right:auto}
+.shead h2{font-size:24px;line-height:1.15;margin:0;font-weight:800}
+.shead .r{margin:4px 0 0;color:var(--soft);font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.phr{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px;background:var(--seabg);font-size:13px}
+.phr b{font-weight:600;color:var(--sea);margin-right:4px;align-self:center}
+.phr span{background:var(--panel);border-radius:999px;padding:3px 10px}
+#chat{display:flex;flex-direction:column;gap:14px;height:min(52vh,520px);overflow-y:auto;padding:20px}
+@media(max-width:820px){#chat{height:38vh}.shead h2{font-size:21px}}
+.m{display:flex;gap:10px;align-items:flex-end;max-width:88%}
+.m.me{align-self:flex-end;flex-direction:row-reverse}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;background:var(--seabg);color:var(--sea)}
+.me .av{background:var(--coralbg);color:var(--coral)}
+.bub{padding:10px 14px;border-radius:18px;background:var(--bg);white-space:pre-wrap}
+.ai .bub{border-bottom-left-radius:6px}
+.me .bub{background:var(--sea);color:var(--onsea);border-bottom-right-radius:6px}
+.nm{display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:2px}
+.me .nm{color:rgba(255,255,255,.75)}
+.play{font-size:13px;font-weight:600;color:var(--sea);margin-top:4px;min-height:28px;padding:0}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--soft);animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px);opacity:.4}}
+</style>
+<section class="card talk" aria-label="Conversation">
+  <div class="shead">
+    <div class="t"><p class="scat" id="scat"></p><h2 id="stitle">Order coffee</h2><p class="zhs" id="szh"></p><p class="r" id="srole"></p></div>
+    <div class="acts">
+      <button class="chip aib" id="aiBtn">Connect AI · 连接 AI</button>
+      <button class="chip" id="change">Change scene · 换场景</button>
+      <button class="chip" id="restart">Restart</button>
+      <button class="chip" id="end">Finish</button>
+    </div>
+  </div>
+  <div class="phr" id="phr"></div>
+  <div id="chat" aria-live="polite"></div>
+
+<style>
+.dock{border-top:1px solid var(--line);padding:16px 20px 18px;display:grid;justify-items:center;gap:8px}
+#live{min-height:22px;color:var(--soft);font-style:italic;text-align:center;font-size:15px}
+#talk{width:84px;height:84px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 6px 18px color-mix(in srgb,var(--coral) 35%,transparent);transition:transform .15s}
+#talk:hover{transform:scale(1.04)}
+#talk svg{width:34px;height:34px}
+#talk.listen{background:var(--panel);border:3px solid var(--coral);animation:ring 1.4s infinite}
+#talk.listen svg{stroke:var(--coral)}
+#talk.speak{background:var(--sea);box-shadow:none}
+#talk:disabled{opacity:.4;cursor:default;box-shadow:none}
+#talk.think{background:var(--soft);box-shadow:none}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--coral) 45%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
+#state{font-weight:600;font-size:15px;text-align:center}
+#state small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.type{display:flex;gap:8px;width:100%;margin-top:6px}
+.type textarea{flex:1;font-size:16px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:46px;max-height:120px;resize:none;background:var(--bg)}
+#send{min-height:46px;padding:0 18px;border-radius:14px;background:var(--sea);color:var(--onsea);font-weight:600}
+#send:disabled{opacity:.5}
+.set{width:100%;font-size:14px;color:var(--soft)}
+.set summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;justify-content:center;gap:6px;list-style:none}
+.set summary::-webkit-details-marker{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:8px}
+.grid label{display:grid;gap:4px;font-weight:600;font-size:13px}
+#status{font-size:13px;color:var(--coral);text-align:center;margin:0;min-height:0}
+.tip{font-size:12px;color:var(--soft);text-align:center;margin:4px 0 0}
+</style>
+  <div class="dock">
+    <div id="live"></div>
+    <button id="talk" aria-label="Start talking"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <div id="state"></div>
+    <p id="status"></p>
+    <div class="type">
+      <textarea id="box" rows="1" placeholder="Or type here and press Enter"></textarea>
+      <button id="send">Send</button>
+    </div>
+    <details class="set">
+      <summary>Settings · 设置</summary>
+      <div class="grid">
+        <label>How the local talks<select id="level"><option value="real" selected>Real local: fast, slang, mishears</option><option value="easy">Easy: clear and patient</option></select></label>
+                <label id="codeRow" hidden>Access code 访问码<input id="code" type="password" autocomplete="off" style="min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px;font-size:16px"></label>
+        <label>Voice<select id="voice"></select></label>
+        <label>Speed<select id="rate"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.1">Fast</option></select></label>
+        <label>Send after a pause of<select id="pause"><option value="1000">1 second</option><option value="1500" selected>1.5 seconds</option><option value="2000">2 seconds</option></select></label>
+      </div>
+      <p class="tip">Use headphones so the mic doesn't hear the local. 戴耳机效果最好。Rents and other scene details are sample role-play values.</p>
+    </details>
+  </div>
+</section>
+
+<style>
+.coach{padding:18px}
+.coach h2{font-size:20px;margin:0;font-weight:800}
+.coach .sub{color:var(--soft);font-size:13px;margin:2px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stats div{background:var(--bg);border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-size:26px;line-height:1.1;font-weight:800}
+.stats span{font-size:12px;color:var(--soft)}
+.s1 b{color:var(--coral)}.s2 b{color:var(--leaf)}.s3 b{color:var(--sea)}
+.fx{border-radius:16px;padding:12px 14px;margin-bottom:10px;background:var(--bg);border:1px solid var(--line)}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--coralbg);color:var(--coral);margin-bottom:6px}
+.b-pronunciation{background:var(--goldbg);color:var(--gold)}
+.b-natural{background:var(--seabg);color:var(--sea)}
+.b-good{background:var(--leafbg);color:var(--leaf)}
+.said{color:var(--soft);text-decoration:line-through;font-size:15px}
+.better{font-weight:600;font-size:16px;margin:2px 0 8px}
+.better::before{content:"→ ";color:var(--leaf)}
+.en{margin:0;font-size:14px}
+.zh{margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:14px;color:var(--soft)}
+.lp h3{font-size:15px;margin:16px 0 8px}
+.lp .fx b{color:var(--sea)}
+.empty{color:var(--soft);font-size:14px;background:var(--bg);border-radius:16px;padding:16px}
+#summary{background:var(--deep);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px}
+#summary h3{margin:0 0 4px;font-size:16px}
+#summary .big{font-size:44px;font-weight:800;line-height:1}
+#summary p{margin:4px 0 0;font-size:14px;opacity:.85}
+.fine{font-size:12px;color:var(--soft);margin:14px 0 0}
+</style>
+<aside class="card coach" aria-label="Coach">
+  <div id="summary" hidden></div>
+  <h2>Coach</h2>
+  <p class="sub">Corrections in English, with Chinese side by side · 中英对照纠错</p>
+  <div class="stats"><div class="s1"><b id="n1">0</b><span>Corrections</span></div><div class="s2"><b id="n2">0</b><span>Perfect lines</span></div><div class="s3"><b id="n3">0</b><span>Local phrases</span></div></div>
+  <div id="coach"></div>
+  <p class="fine">Pronunciation checks are inferred from what speech recognition heard, e.g. "skin" when you meant "skim". 发音检查根据识别出的文字推断，暂不能逐音打分。</p>
+</aside>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(6,20,30,.55);display:flex;align-items:flex-start;justify-content:center;padding:7vh 14px 20px;z-index:20;overflow-y:auto}
+.sheet[hidden]{display:none}
+.pane{background:var(--panel);border-radius:24px;width:min(880px,100%);padding:22px;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(18px);opacity:0}}
+.pane header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.pane h2{font-size:24px;line-height:1.15;margin:0 auto 0 0;font-weight:800}
+.x{width:44px;height:44px;border-radius:50%;background:var(--bg);font-size:20px;flex:none}
+.hint{color:var(--soft);font-size:14px;margin:0 0 14px}
+.grp{font-size:13px;font-weight:600;color:var(--soft);margin:16px 0 8px}
+.opts2{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.opt{text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--bg);min-height:86px}
+.opt:hover{border-color:var(--sea);transform:translateY(-1px)}
+.opt b{display:block;font-size:16px;line-height:1.25}
+.opt i{display:block;font-style:normal;color:var(--sea);font-weight:600;font-size:14px;margin-top:2px}
+.opt small{display:block;color:var(--soft);font-size:12px;margin-top:6px}
+.aib.on{border-color:var(--leaf);color:var(--leaf)}
+.aib.off{background:var(--coral);border-color:var(--coral);color:#fff}
+.form{display:grid;gap:12px;margin-top:6px}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:16px;padding:14px}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-weight:800;flex:none;font-size:14px}
+.step .c{flex:1;display:grid;gap:8px}
+.step a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--sea);color:#fff;font-weight:600;text-decoration:none;justify-self:start}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.row2 input{flex:1;min-width:180px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 12px;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;font-weight:600;background:var(--panel);border:1px solid var(--line)}
+.btn.main{background:var(--coral);border-color:var(--coral);color:#fff}
+.msg2{font-weight:600;margin:0}.msg2.ok{color:var(--leaf)}.msg2.bad{color:var(--coral)}
+.back{font-weight:600;color:var(--sea);min-height:36px;padding:0;margin-bottom:4px}
+.note2{font-size:13px;color:var(--soft);margin:0}
+.opt[aria-current=true]{border:2px solid var(--sea);background:var(--seabg)}
+</style>
+<div class="sheet" id="sheet" hidden><div class="pane" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><header><h2 id="sheetTitle"></h2><button class="x" id="sheetClose" aria-label="Close">✕</button></header><div id="sheetBody"></div></div></div>
+
+<script>
+{
+const REGIONS=[
+ {id:'syd',name:'Sydney',zh:'悉尼',c:'AU',card:'Opal card',ride:'bus',hub:'Central Station',cafe:'Coogee',rent:'Kingsford',price:'$650 a week',treat:'a meat pie',land:'the Opera House',market:'a Saturday market in Glebe',item:'local honey',uni:'UNSW',extra:'harbour, Bondi and Coogee beaches, ferries, expensive rent',slang:"mate, no worries, arvo, heaps, reckon, servo, brekkie, how's it going, cheers"},
+ {id:'mel',name:'Melbourne',zh:'墨尔本',c:'AU',card:'myki',ride:'tram',hub:'Flinders Street Station',cafe:'Fitzroy',rent:'Brunswick',price:'$560 a week',treat:'a jam doughnut',land:'Federation Square',market:'Queen Victoria Market',item:'hot jam doughnuts',uni:'the University of Melbourne',extra:'trams, laneway coffee culture, AFL footy, "four seasons in one day" weather',slang:"mate, no worries, arvo, heaps, reckon, footy, how's it going, cheers"},
+ {id:'bne',name:'Brisbane',zh:'布里斯班',c:'AU',card:'go card',ride:'bus',hub:'Roma Street Station',cafe:'West End',rent:'Toowong',price:'$580 a week',treat:'a mango gelato',land:'South Bank',market:'a farmers market at South Bank',item:'mangoes',uni:'UQ',extra:'hot humid summers, the river and CityCats ferries, rugby league (NRL)',slang:"mate, no worries, arvo, heaps, reckon, stinking hot, how ya going, cheers"},
+ {id:'gc',name:'Gold Coast',zh:'黄金海岸',c:'AU',card:'go card',ride:'G:link tram',hub:'Surfers Paradise station',cafe:'Burleigh Heads',rent:'Southport',price:'$650 a week',treat:'an acai bowl',land:'Surfers Paradise beach',market:'a beachfront night market',item:'surfwear',uni:'Griffith University',extra:'surfing, theme parks, beaches, tourists, laid-back beach life',slang:"mate, no worries, arvo, heaps, stoked, swell, thongs (flip-flops), cheers"},
+ {id:'cbr',name:'Canberra',zh:'堪培拉',c:'AU',card:'MyWay+ card',ride:'light rail',hub:'Alinga Street',cafe:'Braddon',rent:'Belconnen',price:'$580 a week',treat:'a hot chocolate and a pastry',land:'Parliament House',market:'the Old Bus Depot Markets',item:'handmade crafts',uni:'ANU',extra:'the capital, public servants, Lake Burley Griffin, freezing winter mornings',slang:"mate, no worries, arvo, heaps, reckon, public servant, how's it going, cheers"},
+ {id:'adl',name:'Adelaide',zh:'阿德莱德',c:'AU',card:'metroCARD',ride:'tram',hub:'Adelaide Railway Station',cafe:'Rundle Street',rent:'Unley',price:'$520 a week',treat:'a pie floater',land:'Glenelg Beach',market:'Adelaide Central Market',item:'Barossa cheese',uni:'the University of Adelaide',extra:'festivals like the Fringe, Barossa Valley wine, quiet and friendly city, "fritz" (local word for a lunch meat)',slang:"mate, no worries, arvo, heaps, reckon, how's it going, cheers"},
+ {id:'per',name:'Perth',zh:'珀斯',c:'AU',card:'SmartRider',ride:'bus',hub:'Perth Busport',cafe:'Fremantle',rent:'Victoria Park',price:'$600 a week',treat:'a sausage roll',land:'Kings Park',market:'Fremantle Markets',item:'Margaret River olive oil',uni:'UWA',extra:'mining industry and FIFO (fly-in fly-out) workers, Rottnest Island and quokkas, the Swan River, very sunny, 2-3 hours behind the east coast',slang:"mate, no worries, arvo, heaps, reckon, FIFO, swimmers, cheers"},
+ {id:'hob',name:'Hobart',zh:'霍巴特',c:'AU',card:'bus card',ride:'Metro bus',hub:'the Elizabeth Street bus mall',cafe:'Battery Point',rent:'Sandy Bay',price:'$480 a week',treat:'a scallop pie',land:'Salamanca Place',market:'Salamanca Market',item:'Tasmanian leatherwood honey',uni:'UTAS',extra:'Tasmania, kunanyi/Mount Wellington, MONA, cold winters, small friendly city',slang:"mate, no worries, arvo, heaps, reckon, Tassie, how's it going, cheers"},
+ {id:'drw',name:'Darwin',zh:'达尔文',c:'AU',card:'Tap and Ride card',ride:'bus',hub:'the Darwin bus interchange',cafe:'the Waterfront',rent:'Nightcliff',price:'$550 a week',treat:'a bowl of laksa',land:'Mindil Beach',market:'Mindil Beach Sunset Market',item:'mango smoothies',uni:'Charles Darwin University',extra:'tropical, the wet and dry seasons, crocodile warnings, humid all year',slang:"mate, no worries, arvo, heaps, reckon, the wet, the dry, cheers"},
+ {id:'akl',name:'Auckland',zh:'奥克兰',c:'NZ',card:'AT HOP card',ride:'bus',hub:'Britomart',cafe:'Ponsonby',rent:'Mount Eden',price:'$650 a week',treat:'a hokey pokey ice cream',land:'the Sky Tower',market:'a Saturday farmers market',item:'feijoas',uni:'the University of Auckland',extra:'harbour, volcanoes, ferries, traffic, house prices',slang:'kia ora, sweet as, chur, yeah nah, jandals, togs, chilly bin, dairy (corner shop), bro, cheers'},
+ {id:'wlg',name:'Wellington',zh:'惠灵顿',c:'NZ',card:'Snapper card',ride:'bus',hub:'Wellington Station',cafe:'Cuba Street',rent:'Te Aro',price:'$600 a week',treat:'a custard square',land:'Te Papa',market:'the Sunday harbourside market',item:'fresh veggies',uni:'Victoria University of Wellington',extra:'the capital, very windy ("Windy Welly"), the Beehive, coffee and craft beer',slang:'kia ora, sweet as, chur, yeah nah, togs, dairy (corner shop), cheers'},
+ {id:'chc',name:'Christchurch',zh:'基督城',c:'NZ',card:'Metrocard',ride:'bus',hub:'the Bus Interchange',cafe:'Riverside',rent:'Riccarton',price:'$500 a week',treat:'a mince and cheese pie',land:'the Botanic Gardens',market:'Riccarton Sunday Market',item:'local honey',uni:'the University of Canterbury',extra:'the Garden City, punting on the Avon River, trams, the Port Hills, rebuilt after the earthquakes',slang:'kia ora, sweet as, chur, yeah nah, togs, tramping, cheers'},
+ {id:'zqn',name:'Queenstown',zh:'皇后镇',c:'NZ',card:'Bee Card',ride:'Orbus bus',hub:'the Frankton hub',cafe:'the town centre',rent:'Frankton',price:'$550 a week',treat:'a big gourmet burger',land:'the gondola',market:'the Saturday creekside market',item:'local crafts',uni:'a local tourism college',extra:'adventure sports, bungy, ski season, tourists, Lake Wakatipu',slang:'kia ora, sweet as, chur, yeah nah, tramping, bach (holiday home), cheers'}
+];
+const CATS=[
+ {id:'life',en:'Daily life',zh:'日常生活',col:'#e5482a'},
+ {id:'food',en:'Food and going out',zh:'餐饮外出',col:'#d98a00'},
+ {id:'move',en:'Getting around',zh:'出行交通',col:'#0a5c8a'},
+ {id:'home',en:'Housing',zh:'租房住房',col:'#7a4fc2'},
+ {id:'study',en:'Study',zh:'留学求学',col:'#18804d'},
+ {id:'work',en:'Work',zh:'工作职场',col:'#2f6f9f'},
+ {id:'health',en:'Health and help',zh:'看病求助',col:'#c2366b'},
+ {id:'social',en:'Social life',zh:'社交聊天',col:'#1f9e8f'},
+ {id:'travel',en:'Travel and leisure',zh:'旅游休闲',col:'#e07a1f'},
+ {id:'admin',en:'Everyday admin',zh:'生活办事',col:'#5b6b7a'}
+];
+// [id, cat, English name, Chinese name, who, role, goal, phrases, opening line, only-in-cities]
+const SC=[
+ ['cafe','life','Order coffee','点咖啡','Barista','a friendly barista at a busy café in {cafe}, {name}','Take the order step by step: drink, size, milk (full cream, skim, oat, soy, almond), here or takeaway, a name, then payment by tapping a card. Done once paid.','flat white|long black|skim / oat milk|takeaway|Can I grab a name?|tap your card',"{hey}, how's it going? What can I get for you today?"],
+ ['shop','life','Supermarket checkout','超市结账','Checkout','a chatty checkout worker at a supermarket in {name}','Scan items, ask about bags and a rewards card, fix an item that scans at the wrong price, take payment. Done when paid.',"Do you need a bag?|rewards card|It scanned wrong|on special|tap or insert","{hey}, how's your day going? Did you bring your own bags?"],
+ ['treat','life','Ice cream and bakery','冰淇淋和面包店','Shop assistant','a cheerful assistant at a bakery and ice cream counter in {name} known for {treat}','Help them choose, suggest the local favourite ({treat}), cone or cup, single or double scoop, or heat up a pie. Done when paid.','single or double scoop|cone or cup|Can I try a taste?|heat it up|a local favourite',"{hey}! Anything catch your eye? Our {treat} is a real local favourite."],
+ ['market','life','Weekend market','周末市集','Stallholder','a stallholder selling {item} at {market}','Offer a taste, say where it comes from, discuss sizes and price, maybe a deal for two. Done when they buy or politely leave.',"Can I have a taste?|How much is this one?|Do you do a deal for two?|Where's it from?|I'll take it","Morning! Fancy a taste of our {item}? All local."],
+ ['ret','life','Return an item','退货换货','Staff','a polite but rule-following customer service worker at a department store in {name}','Ask what is wrong, whether they have the receipt, offer exchange, store credit or refund depending on the reason. Done when sorted.',"I'd like to return this|receipt|exchange|store credit|refund to my card","Hi there, what can I do for you today?"],
+ ['sim','life','Buy a SIM and phone plan','办电话卡','Sales assistant','a phone shop sales assistant in {name}','Ask about their needs (data, calls overseas), explain prepaid versus a monthly plan, ask for ID, set up the SIM. Done when set up.','prepaid|monthly plan|How much data?|international calls|Do you need ID?',"{hey}! Looking for a new phone or just a SIM?"],
+ ['bank','life','Open a bank account','开银行账户','Bank staff','a friendly bank officer at a branch in {name}','Help open an everyday account: ask for ID and address, explain the debit card, fees, online banking app and international transfers. Done when the account is opened.','everyday account|debit card|account fees|online banking|international transfer',"Hi, welcome in! What can we help you with today?"],
+ ['post','life','Send a parcel','寄快递包裹','Post office worker','a post office worker in {name}','Help send a parcel overseas to China: weigh it, ask what is inside, fill in the customs form, compare economy and express, offer tracking and insurance. Done when sent.','send a parcel overseas|customs form|express or economy|tracking number|What\'s inside?',"Next please! What are we sending today?"],
+ ['hair','life','Get a haircut','理发','Hairdresser','a chatty hairdresser at a salon in {name}','Ask how they want it cut (how short, sides, top, fringe), offer a wash, make small talk, show the mirror at the end. Done when paid.','a trim|short back and sides|a number two|take a bit off the top|fringe',"Hiya, come and grab a seat! What are we doing today?"],
+ ['gym','life','Join a gym','办健身卡','Gym staff','a sales staff member at a gym in {name}','Explain membership options (no lock-in contract vs 12 months), sign-up fee, student discount, opening hours, offer a tour and a free trial. Done when they decide.','membership|no lock-in contract|joining fee|free trial pass|student discount',"{hey}, welcome! Thinking about joining?"],
+ ['dine','food','Restaurant dinner','餐厅吃饭','Waiter','a waiter at a busy local restaurant in {name}','Seat them, explain BYO and specials, take the order (allergies, how things are cooked), check in later, split the bill. Done when paid.','table for two|BYO|the specials|Can we split the bill?|How was everything?',"Evening! Just the two of you tonight? Have you booked?"],
+ ['pub','food','Noisy pub','吵闹的酒吧','Bartender','a busy bartender at a packed, loud pub in {name} on a Friday night','Take a drinks and food order over the noise. Mishear the learner at least twice in the scene and make them repeat or rephrase. Use schooner, pint, jug, shout (paying for a round). Done when served.',"Sorry, say again?|It's my shout|a schooner / a pint|Can I start a tab?|What's on tap?","Sorry mate, bit loud in here! What can I get ya?"],
+ ['phone','food','Order takeaway by phone','电话点外卖','Takeaway shop','a busy worker answering the phone at a fish and chips and pizza takeaway shop in {name}','Take a phone order: items, sizes, extras, pickup or delivery, address and phone number (repeat them back), time to wait, payment. Mishear one detail. Done when confirmed.','pickup or delivery|Can I get…|large or small|How long will it be?|Can you read that back?',"Hello, {name} Fish and Pizza, what can I get for you?"],
+ ['ride','move','Catch the {ride}','坐公交/电车','Driver','a laid-back {name} {ride} driver heading to {hub}','Confirm it goes to {hub}, remind them to tap their {card} on and off, chat briefly, announce the stop with "This is you". Done when they get off.','{card}|tap on / tap off|Does this go to {hub}?|This is you|Cheers, driver!',"{hi}, hop on! Where are you headed?"],
+ ['way','move','Ask for directions','问路','Local','a helpful local walking their dog in {name}','They ask how to get to {land}. Give directions with landmarks, check they understood, suggest the {ride} if far. Done when they thank you.',"Excuse me, could you tell me…|Just up the road|You can't miss it|a ten-minute walk|on your left","Oh, you look a bit lost! Need a hand finding something?"],
+ ['taxi','move','Ride in an Uber or taxi','打车','Driver','a talkative rideshare driver in {name}','Confirm the passenger name and destination, ask about the route or a stop, make small talk about the city, end the trip. Done when they get out.',"Are you Sam?|Could you drop me at…|Is it okay if we stop at…|Keep the change|Have a good one","{hey}! Are you my pickup? Where are we off to?"],
+ ['air','move','Airport check-in','机场值机','Check-in staff','an airline check-in staff member at {name} Airport','Ask for passport and booking, bags to check in, weight limit (one bag is overweight), seat preference, boarding gate and time. Done when they have the boarding pass.','check in a bag|carry-on|overweight|window or aisle|boarding gate',"Good morning! Where are you flying to today?"],
+ ['card','move','Lost or top up a travel card','交通卡挂失充值','Station staff','a customer service worker at {hub}','Help with a {card}: top up, a lost card (ask for registration details), student concession fares. Done when sorted.','top up|I lost my card|Is it registered?|concession fare|balance',"{hey}, what can I help you with?"],
+ ['rent','home','Rental inspection','看房租房','Property manager','a property manager at a Saturday open inspection of a two-bedroom unit in {rent}, {name}, {price}, whole unit only','Take their name and mobile, answer questions on rent, bond, lease, bills and transport, explain a single person needs a flatmate, and how to apply. Done when they say goodbye.',"inspection|bond|lease|flatmate|I'm after…|give me a buzz","Hi there, welcome! Here for the inspection? Can I grab your name and number?"],
+ ['fix','home','Report a repair','找房东报修','Property manager','a property manager answering the phone at a real estate agency in {name}','The tenant calls about a problem (hot water not working, a leaking tap). Ask details, how urgent, when a tradie can come in, and whether someone will be home. Done when booked.',"The hot water's playing up|It's leaking|When can someone come out?|a tradie|Will you be home?","{name} Realty, property management, Kate speaking."],
+ ['mate','home','Meet a new flatmate','和新室友见面','Flatmate','a friendly new flatmate in a share house in {rent}, {name}','Talk about splitting bills, chores, guests, quiet hours, and the kitchen. Agree on a few house rules. Done when you agree.','split the bills|chore roster|Is it okay if…|quiet after ten|fair enough',"{hey}, you must be the new flatmate! Come in, I'll show you around."],
+ ['out','home','Move-out inspection','退租检查拿押金','Property manager','a property manager doing a final inspection when a tenant moves out in {name}','Walk through the unit, point out a mark on the wall and an oven that needs cleaning, discuss the bond refund and what happens next. Done when agreed.','final inspection|bond refund|wear and tear|professional clean|Can I fix it myself?',"Morning! Ready to walk through the place before you hand back the keys?"],
+ ['offer','study','Ask about my offer and COE','咨询录取和 COE','Admissions officer','a helpful international admissions officer at {uni}','Answer questions about their offer letter: conditions (for example an English test score), how to accept, paying the deposit, and when the COE (Confirmation of Enrolment) is issued. For visa rules, say they should check the official government website. Done when their questions are answered.','offer letter|conditional offer|accept my offer|pay the deposit|COE (Confirmation of Enrolment)',"Hi, international admissions, how can I help you today?"],
+ ['enrol','study','Enrolment and student card','新生注册和学生卡','Student services','a student services officer at {uni}','Help with enrolling in subjects, getting a student ID card, finding the timetable, orientation week, and student discounts. Done when they know what to do.','enrol in my subjects|student ID card|timetable|O-Week|census date',"Hi there! First week? What can I help you with?"],
+ ['ext','study','Ask a tutor for an extension','找老师申请延期','Tutor','a fair but busy university tutor at {uni}','The student asks for an assignment extension. Ask why, explain special consideration and what evidence is needed, agree on next steps. Done when clear.',"Could I get an extension?|special consideration|due date|supporting documents|I'm really sorry, but…","Come in! What can I do for you?"],
+ ['group','study','Group assignment meeting','小组作业讨论','Classmate','an easygoing classmate at {uni} in the same group assignment','Split up the tasks, pick a meeting time, choose how to share files, agree on a draft deadline. Done when the plan is set.',"How about I take…|Shall we meet on…|a shared doc|draft deadline|Sounds good to me","{hey}, so we're in the same group! Want to sort out who does what?"],
+ ['lib','study','At the library','图书馆','Librarian','a helpful librarian at {uni}','Help borrow books, book a study room, print and scan, and find an article online. Done when sorted.','borrow this book|book a study room|print and scan|due back|the online database',"Hi there, what can I help you find?"],
+ ['ielts','study','IELTS speaking mock test','雅思口语模考','Examiner','a calm, neutral IELTS speaking examiner','Run a short mock test: Part 1 (four everyday questions), Part 2 (give a cue card and ask them to talk for about one to two minutes), Part 3 (two discussion questions). Stay neutral; do not praise inside the test. After Part 3, in character_line, thank them and end. Done after Part 3.','Well, I would say…|To be honest…|For example…|On the other hand…|That\'s a good question',"Good morning. My name is Jane. Can you tell me your full name, please?"],
+ ['job','work','Job interview','求职面试','Hiring manager','a friendly but professional hiring manager interviewing a graduate in {name}','Ask "tell me about yourself", a project they are proud of, a teamwork example, working rights and notice period, then invite their questions. Done after closing the interview.',"Tell me about yourself|a project I'm proud of|working rights|notice period|Do you have any questions for us?","Thanks for coming in. Grab a seat. So, tell me a bit about yourself?"],
+ ['first','work','First day at work','上班第一天','Colleague','a welcoming new colleague showing the learner around an office in {name}','Show them around, explain smoko or tea breaks, lunch spots, who to ask for help, invite them to Friday drinks. Done after a natural end.',"smoko / tea break|Where are you based?|Let me know if you need anything|Friday drinks|I'm still finding my feet","{hi}, you must be the new starter! Welcome aboard. How are you finding it so far?"],
+ ['recr','work','Phone call with a recruiter','和猎头通电话','Recruiter','an upbeat recruitment consultant calling a candidate in {name}','Introduce a role, ask about experience, availability, salary expectations and working rights, set up an interview. Done when the next step is agreed.','I came across your profile|salary expectations|When could you start?|working rights|set up an interview',"Hi, is that Sam? It's Mia from Harbour Recruitment. Got a quick minute?"],
+ ['leave','work','Ask your manager for leave','跟经理请假','Manager','a reasonable team manager in an office in {name}','The employee asks for a few days off. Ask the dates and reason, check deadlines and who covers their work, agree. Done when approved.',"Could I take a few days off?|annual leave|Who can cover for me?|I'll finish it before I go|Thanks for being flexible","{hey}, got a sec? What's up?"],
+ ['site','work','Site safety talk','工地安全交底','Site supervisor','a no-nonsense construction site supervisor in {name} giving a morning toolbox talk','Run a short safety briefing: PPE (hard hat, hi-vis, steel caps), today\'s hazards, exclusion zones, who the first aider is. Ask the learner questions to check they understood. Done when they confirm.','toolbox talk|PPE|hi-vis|exclusion zone|Who\'s the first aider?',"Righto, gather round, everyone. Quick toolbox talk before we start."],
+ ['fifo','work','FIFO mine site induction','矿区 FIFO 入职培训','Safety officer','a safety officer running an induction for new FIFO (fly-in fly-out) workers at a mine site in Western Australia, flown in from Perth','Explain the roster (for example two weeks on, one week off), camp rules, drug and alcohol testing, PPE, reporting hazards, and the flight back to Perth. Ask the learner questions. Done when the induction ends.','FIFO|roster: two on, one off|the camp|report a hazard|fit for work',"Morning, everyone, welcome to site. Who's this your first swing?",'per'],
+ ['gp','health','Book a GP by phone','电话预约看医生','Receptionist','a receptionist at a GP clinic in {name} answering on a crackly line','Book an appointment: new patient or not, full name spelled out, date of birth, phone number, offer times. The line is bad: mishear one name or number and ask them to spell or repeat it. Do not give medical advice. Done when booked.',"I'd like to make an appointment|new patient|Could you spell that?|first available|Sorry, you're breaking up","Good morning, Harbour Medical, Jess speaking. How can I help?"],
+ ['chem','health','At the pharmacy','药房买东西','Pharmacist','a friendly pharmacist at a chemist in {name}','The customer has a cold and wants something for it. Ask a few general questions (how long, other medicines), suggest they read the label, and see a GP if it gets worse. Keep it general: no doses. Done when they buy something or leave.',"I've got a bit of a cold|Is this okay to take with…|How often should I…|over the counter|If it gets worse…","Hi there, can I help you with anything?"],
+ ['lost','health','Report lost property','丢东西报失','Staff','a customer service worker at the lost property office at {hub}','The learner lost a wallet or phone. Ask when and where, describe it (colour, brand, what is inside), take contact details, explain what happens next. Done when the report is filed.',"I think I left my… on the {ride}|It's black, about this big|Has anyone handed one in?|my contact details|What happens next?","Lost property, how can I help?"],
+ ['neigh','social','Small talk with a neighbour','邻居闲聊','Neighbour','a friendly older neighbour in {name} chatting over the fence','Light small talk: the weather, weekend plans, where the learner is from, local tips. Ask follow-ups. Done after a natural goodbye.',"How was your weekend?|Not too bad|What have you got planned?|Catch you later|Lovely day for it","Morning! {hiq}? Lovely day for it, isn't it?"],
+ ['bbq','social','Barbecue at a mate\'s','朋友家烧烤','Host','a relaxed host at a backyard barbecue in {name}','Welcome them, ask what they brought, offer food and drinks, introduce others, chat about sport and plans. Done after a warm goodbye.','bring a plate|What can I get you?|grab a snag|Make yourself at home|Thanks for having me',"{hi}! Glad you made it. Come in, come in. What've you got there?"],
+ ['sport','social','Chat about the weekend game','聊体育比赛','Workmate','a sports-mad workmate in {name}','Chat about the weekend game (AFL, NRL, rugby or cricket in Australia; rugby and the All Blacks in New Zealand), explain a rule simply if asked, invite them to watch the next game. Done after a natural end.','Did you catch the game?|Who do you go for?|What a match!|I don\'t really follow it|Count me in',"Did you catch the game on the weekend? Unreal, wasn't it?"],
+ ['plans','social','Make weekend plans','约朋友周末出去玩','Friend','a fun friend in {name} making weekend plans','Suggest going to {land} or {market}, decide on a day and time, how to get there, and who else to invite. Done when the plan is set.',"Are you free on Saturday?|How about…|Keen!|Let's meet at…|Sounds like a plan","{hey}! Got any plans this weekend?"],
+ ['wait','social','Chat with a stranger at the stop','等车时跟陌生人聊天','Stranger','a chatty stranger waiting at a {ride} stop in {name}','Small talk while waiting: the weather, the {ride} running late, where they are heading, a local tip. Done when the {ride} arrives.','Is this the stop for…?|running late|Typical!|Where are you headed?|Have a good one',"Running late again, aren't they? Typical!"],
+ ['furn','life','Buy second-hand furniture','买二手家具','Seller','a friendly person in {rent}, {name} selling a second-hand desk online, meeting the buyer at their door','Show the desk, answer questions about its condition and size, haggle a little on price, sort out cash or bank transfer and how to carry it. Done when sold or they walk away.',"Is it still available?|Any scratches?|Would you take…?|cash or transfer|Can you help me carry it?","{hey}, you must be here for the desk! Come have a look."],
+ ['hard','life','At the hardware store','五金店买工具','Staff','a helpful staff member at a big hardware store in {name}','The customer needs things to hang a picture and fix a squeaky door. Ask about the wall type, suggest products, say which aisle. Done when they have what they need.',"I'm looking for…|Which aisle is it in?|Will this work on plasterboard?|a drill|Do you sell…?","{hey}, can I help you find something?"],
+ ['bottle','life','At the bottle shop','酒类商店','Staff','a relaxed worker at a bottle shop (bottle-o) in {name}','Ask for ID because they look young, recommend a wine or local beer for a barbecue, mention a deal. Done when paid.',"Can I see some ID?|Something for a barbecue|a slab / a six-pack|What's on special?|a local drop","{hey}, how're we going? Can I grab some ID, please?"],
+ ['laund','life','At the dry cleaner','干洗店','Staff','a chatty dry cleaning worker in {name}','Take in a suit and a shirt with a stain, ask about the stain, give the price and pick-up time, write a ticket. Done when agreed.',"Can you get this stain out?|When will it be ready?|dry clean only|pick-up ticket|How much for a suit?","Morning! What've we got today?"],
+ ['fish','food','Fish and chips at the beach','海边炸鱼薯条店','Shop worker','a cheerful worker at a fish and chips shop near the beach in {name}','Take an order: battered or grilled fish, chips size, potato scallops or other sides, sauces, salt. Mention seagulls. Done when paid.',"battered or grilled|a minimum chips|chicken salt|tomato sauce|Watch out for the seagulls!","{hey}! What can I get for you today?"],
+ ['brunch','food','Brunch with dietary needs','早午餐（饮食需求）','Waiter','a friendly waiter at a popular brunch café in {cafe}, {name}','Take a brunch order from someone with a dietary need (vegetarian, gluten-free or dairy-free): explain menu items, swaps, and check allergies. Done when ordered.',"Is this gluten-free?|Can I swap the…?|smashed avo|on the side|I'm allergic to…","Morning! Have you had a look at the menu?"],
+ ['wrong','food','My order is wrong','菜上错了要投诉','Waiter','a slightly flustered but polite waiter at a restaurant in {name}','The customer got the wrong dish or it is cold. Apologise, ask what they ordered, offer to fix it or take it off the bill. Done when sorted.',"Sorry, I think this isn't what I ordered|It's a bit cold|Could you take it back?|No worries|take it off the bill","Here we go, enjoy your meal! Everything okay?"],
+ ['butch','food','At the butcher','肉店买肉','Butcher','a friendly local butcher in {name}','Help choose meat for a barbecue for six people: sausages, lamb chops, steak; how much to buy, how to cook it. Done when paid.',"a kilo of…|How many sausages for six?|lamb chops|How should I cook it?|Could you cut it thinner?","{hey}, what can I get you today?"],
+ ['train','move','Missed my stop','坐过站了问工作人员','Station staff','a calm station staff member at a suburban station in {name}','The learner missed their stop. Explain how to go back, which platform, whether they need to tap again, and when the next service comes. Done when they know the way.',"I missed my stop|Which platform for…?|Do I need to tap again?|When's the next one?|the other side","{hey}, you look a bit lost. Everything alright?"],
+ ['ferry','move','Ferry or harbour tour','坐渡轮/游船','Ticket staff','a friendly ticket seller at the ferry wharf or harbour tour desk in {name}','Explain routes and times, return tickets, whether a {card} works, where to sit for the best view, and how long it takes. Done when they have a ticket.',"a return ticket|What time's the next one?|Can I use my {card}?|best view|How long does it take?","{hey}! Where are you heading today?"],
+ ['net','home','Set up home internet','安装宽带网络','Call centre','a helpful call centre worker at an internet provider in {name}','Help set up home internet: check the address, plan speeds, contract or month-to-month, modem delivery, installation date. Done when ordered.',"I'd like to set up internet|What speeds do you have?|no lock-in|modem|When can it be connected?","Thanks for calling, you're speaking with Liam. How can I help today?"],
+ ['noise','home','Talk to a noisy neighbour','跟邻居沟通噪音问题','Neighbour','a friendly but slightly defensive neighbour in an apartment in {rent}, {name}','The learner politely raises late-night music. React naturally, apologise or explain, agree on a solution. Done when sorted.',"Sorry to bother you, but…|It's a bit loud at night|Would you mind…?|No harm done|Thanks for understanding","Oh, hi! What can I do for you?"],
+ ['power','home','Set up electricity','开通水电燃气','Call centre','a customer service worker at an energy company in {name}','Help connect electricity and gas for a new home: move-in date, address, plan options, concessions, bill frequency. Done when connected.',"I'm moving in on…|connect the power|Which plan is cheapest?|monthly or quarterly bills|direct debit","Hi, you're through to Energy Connect, my name's Priya."],
+ ['office','study','Office hours with a lecturer','找老师答疑','Lecturer','a helpful but busy lecturer at {uni} during office hours','The student asks about a topic they did not understand and how to improve their assignment. Explain, ask questions back, suggest readings. Done when they are clear.',"I didn't quite understand…|Could you explain…?|How can I improve…?|the marking criteria|That makes sense now","Come in, take a seat. What would you like to go over?"],
+ ['career','study','Careers centre: fix my resume','学校职业中心改简历','Careers adviser','an encouraging careers adviser at {uni}','Review their resume and job search: local resume style, cover letters, internships, networking, LinkedIn. Ask about their goals. Done when they have next steps.',"Could you look over my resume?|cover letter|internship|networking|What should I change?","Hi! So you're looking for some help with your job search?"],
+ ['dorm','study','Student accommodation office','学生宿舍咨询','Accommodation officer','an accommodation officer at {uni}','Answer questions about on-campus housing: room types, weekly cost, what is included, waiting list, contract length. Done when their questions are answered.',"on-campus accommodation|What's included?|single room|waiting list|How long is the contract?","Hi there, are you after some info on student accommodation?"],
+ ['pres','study','Presentation Q and A','课堂展示答问环节','Tutor','a curious university tutor at {uni} asking questions after a student presentation','Ask two or three follow-up questions about their presentation topic, push for examples, and give brief feedback. Done after feedback.',"That's a great question|What I meant was…|For example…|I'm not sure, but…|Thanks for asking","Thanks for that. I've got a couple of questions, if that's okay?"],
+ ['pay','work','Ask HR about pay and tax','问工资单和税号','HR officer','a friendly HR officer at a company in {name}','Explain the payslip, giving their {taxno}, {super}, pay day, and how to update bank details. Done when clear.',"my payslip|{taxno}|{super}|When's pay day?|update my bank details","Hi! Sorry, you had a question about your pay?"],
+ ['stand','work','Team stand-up meeting','团队例会汇报进度','Team lead','a team lead running a quick morning stand-up meeting in {name}','Ask what they did yesterday, what they are doing today, and any blockers. React and assign a small follow-up. Done when the stand-up ends.',"Yesterday I…|Today I'm going to…|I'm blocked on…|Can I grab you after?|on track","Morning, team! Let's go round. What've you been working on?"],
+ ['client','work','Call a client','给客户打电话','Client','a busy client who is a bit unhappy about a project delay, based in {name}','The learner calls to update on a delay. Ask why, push for a new date, accept a reasonable plan. Done when agreed.',"I'm calling to give you an update|unfortunately|a revised timeline|I'll keep you posted|I appreciate your patience","Hello, it's Mark. What's the news?"],
+ ['review','work','Performance review','绩效面谈','Manager','a supportive manager doing a six-month performance review in {name}','Give feedback on strengths and one area to improve, ask about their goals, discuss training. Done when agreed.',"What went well|an area to improve|my goals|Could I get some training in…?|Thanks for the feedback","Thanks for making time. How do you feel the last six months have gone?"],
+ ['dent','health','Book a dentist','预约看牙医','Receptionist','a receptionist at a dental clinic in {name}','Book a check-up and clean: new patient, preferred time, private health insurance, cost estimate. No medical advice. Done when booked.',"a check-up and clean|new patient|Do you take my health insurance?|How much will it cost?|first available","{name} Dental, this is Amy, how can I help?"],
+ ['emerg','health','Practise an emergency call','练习拨打急救电话','Call-taker','an emergency call-taker on {emerg} in a clearly marked training practice, staying calm','Ask "police, fire or ambulance?", the exact address, what happened, whether the person is breathing and conscious; tell them help is on the way and to stay on the line. Done when help is sent. Remind them at the end that this was practice and in a real emergency they call {emerg}.','ambulance, please|The address is…|He\'s not breathing|on the corner of…|stay on the line',"[Practice call] {emerg}, do you need police, fire or ambulance?"],
+ ['ins','health','Student health cover claim','学生医疗保险理赔','Call centre','a call centre worker at a student health insurance company in {name}','Help with a claim after a GP visit: policy number, receipt, how to claim in the app, how long the refund takes. Done when clear.',"I'd like to make a claim|policy number|receipt|claim through the app|How long does it take?","Thanks for calling, my name's Sophie. How can I help?"],
+ ['party','social','Meet people at a party','聚会上认识新朋友','New friend','a friendly stranger at a house party in {name}','Introduce yourselves, ask how they know the host, what they do, where they are from, find something in common, swap socials. Done when you say see you later.',"How do you know…?|What do you do?|Where are you from originally?|Same here!|Are you on Insta?","{hey}! I don't think we've met. I'm Jess. How do you know Tom?"],
+ ['vol','social','Volunteer at a charity event','做志愿者','Coordinator','a warm volunteer coordinator at a charity fun run in {name}','Explain the volunteer role, the shift time, where to stand, what to wear, who to ask, and thank them. Done when they are ready.',"What would you like me to do?|What time's my shift?|Where do I sign in?|Happy to help|hi-vis vest","Thanks so much for volunteering! Have you done one of these before?"],
+ ['late','social','Say sorry for being late','迟到跟朋友道歉','Friend','a friend in {name} who has been waiting 20 minutes','The learner arrives late. React with mild teasing, accept the apology, then move on to plans. Done when you head off.',"Sorry I'm late|The {ride} was running late|Next one's on me|My bad|No stress","There you are! I was starting to think you'd forgotten!"],
+ ['hotel','travel','Hotel check-in','酒店入住','Receptionist','a friendly hotel receptionist in {name}','Check them in: booking name, ID, credit card for the bond, room type, breakfast, checkout time, Wi-Fi, a problem with the room. Done when they have a key.',"I've got a booking under…|What time is checkout?|Is breakfast included?|the Wi-Fi password|Could I get a late checkout?","Good afternoon, welcome! Checking in?"],
+ ['tour','travel','Book a day tour','报名一日游','Tour desk','a tour desk agent in {name}','Recommend day tours near {name}, compare prices and times, pick-up location, what to bring, cancellation policy. Done when booked.',"What tours do you recommend?|What's included?|pick-up point|What should I bring?|Can I cancel?","{hey}! Planning a day trip?"],
+ ['beach','travel','Ask a lifeguard about swimming','问救生员在哪游泳安全','Lifeguard','a friendly surf lifeguard at a beach in {name}','The learner asks where to swim. Explain swimming between the red and yellow flags, rips, what to do if caught in one, stinger or sun safety as fits the place. Done when they understand.',"Where's the best spot to swim?|between the flags|a rip|Is it safe today?|slip, slop, slap","{hey}! Heading in for a swim?"],
+ ['museum','travel','At a museum or gallery','博物馆买票','Front desk','a front desk worker at a museum or gallery in {name}','Sell tickets, explain free and paid exhibitions, student discount, opening hours, bag storage, highlights. Done when they go in.',"One student, please|Is it free?|special exhibition|cloakroom|What shouldn't I miss?","Hi, welcome! Have you visited before?"],
+ ['camp','travel','Campground check-in','露营地入住','Park office','a laid-back holiday park office worker near {name}','Check in a campervan or tent site: booking, powered site, amenities, quiet hours, local wildlife tips. Done when checked in.',"powered site|Where are the amenities?|quiet hours|Can we have a fire?|wildlife","{hey}, welcome! Got a booking with us?"],
+ ['bins','admin','Call the council about bins','打给市政府问垃圾分类','Council officer','a customer service officer at the local council in {name}','Explain which bin is which (general, recycling, green waste), collection days, how to book a bulky waste pickup. Done when clear.',"Which bin does this go in?|recycling|green waste|collection day|book a bulky waste pickup","Good morning, {name} City Council, how can I help?"],
+ ['licence','admin','Convert an overseas licence','换本地驾照','Service officer','a service officer at a government service centre in {name}','Explain converting an overseas driver licence: documents needed, translation, eye test, fees, whether a test is needed. For exact rules, point them to the official website. Done when they know the steps.',"I'd like to convert my licence|What documents do I need?|an official translation|eye test|Do I need to sit a test?","Hi there, take a seat. What are we doing for you today?"],
+ ['libcard','admin','Join the local library','办社区图书馆卡','Librarian','a friendly librarian at a public library in {name}','Help join the library: proof of address, borrowing limits, e-books app, free events like English conversation classes. Done when they have a card.',"I'd like to join|proof of address|How many books can I borrow?|e-books|conversation classes","Hi! What can I help you with?"],
+ ['bill','admin','Complain about a phone bill','投诉话费账单','Call centre','a call centre worker at a phone company in {name}','The customer was overcharged. Check the account, explain the charges, offer a credit or a better plan. Done when resolved.',"I think I've been overcharged|this charge here|Can you explain…?|a credit on my account|switch plans","Thanks for calling, you're speaking with Josh. How can I help?"]
+];
+const SCENES=SC.map(a=>({id:a[0],cat:a[1],en:a[2],zh:a[3],who:a[4],role:a[5],goal:a[6],phr:a[7],open:a[8],only:a[9]}));
+const fill=(t,r)=>String(t).replace(/\{(\w+)\}/g,(m,k)=>k==='hey'?(r.c==='NZ'?'Kia ora':'Hey'):k==='hi'?(r.c==='NZ'?'Kia ora':"G'day"):k==='emerg'?(r.c==='NZ'?'111':'000'):k==='taxno'?(r.c==='NZ'?'IRD number':'TFN (tax file number)'):k==='super'?(r.c==='NZ'?'KiwiSaver':'super'):k==='hiq'?(r.c==='NZ'?'Kia ora':"How's it going"):(r[k]??m));
+
+const $=id=>document.getElementById(id);
+const blank=()=>({hist:[],fixes:[],locals:[],praise:0,done:false});
+let st=Object.assign({region:'syd',scene:'cafe'},blank());
+let sample=null,tts=null,dict=null,busy=false,listening=false,convo=false,speaking=false,ignoreUntil=0,silence=0,base='',voices=[],voiceRegion='';
+
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const R=()=>REGIONS.find(r=>r.id===st.region);
+const S=()=>SCENES.find(s=>s.id===st.scene);
+const val=(v,r)=>typeof v==='function'?v(r):v;
+const status=t=>{$('status').textContent=t||''};
+const save=()=>{try{localStorage.setItem('le-state',JSON.stringify(st))}catch{}};
+const TYPES={grammar:'Grammar · 语法',pronunciation:'Pronunciation · 发音',word:'Word choice · 用词',natural:'More natural · 更地道'};
+const ini=w=>w.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+const ICON={mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',stop:'<rect x="7" y="7" width="10" height="10" rx="2"/>',wave:'<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>',dots:'<circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>'};
+
+function setState(){
+ const b=$('talk'),k=!convo?'mic':busy?'dots':speaking?'wave':'stop';
+ b.className=!convo?'':busy?'think':speaking?'speak':'listen';
+ b.querySelector('svg').innerHTML=ICON[k];
+ b.setAttribute('aria-label',convo?'Stop talking':'Start talking');
+ const [a,z]=!convo?['Tap to start talking','点一次，然后直接说']:busy?['Thinking…','对方在想']:speaking?['Local is speaking','对方在说']:['Listening','说完停一下就会自动发送'];
+ $('state').textContent=a;$('state').append(el('small',null,z));
+}
+function drawHeader(){
+ const r=R(),s=S(),cat=CATS.find(c=>c.id===s.cat);
+ $('cityName').textContent=r.name;$('cityZh').textContent=r.zh;
+ const t=$('tiles');t.textContent='';
+ for(const c of CATS){const n=SCENES.filter(x=>x.cat===c.id&&(!x.only||x.only===r.id)).length;
+  const b=el('button','tile');b.setAttribute('aria-current',c.id===s.cat);
+  const ic=el('span','ic',c.zh[0]);ic.style.background=c.col;
+  const tx=el('span','tx');tx.append(el('b',null,c.zh),el('span',null,`${c.en} · ${n}`));
+  b.append(ic,tx);b.onclick=()=>openCat(c.id);t.append(b)}
+ $('scat').textContent=`${cat.en} · ${cat.zh}`;$('scat').style.color=cat.col;
+ $('stitle').textContent=fill(s.en,r);$('szh').textContent=s.zh;
+ $('srole').textContent=`You're talking to: ${s.who} · ${r.name}, ${r.c==='NZ'?'New Zealand':'Australia'}`;
+ const ph=$('phr');ph.textContent='';ph.append(el('b',null,'Try saying'));
+ for(const x of fill(s.phr,r).split('|'))ph.append(el('span',null,x));
+}
+let lastFocus=null;
+function openSheet(title,build){
+ lastFocus=document.activeElement;
+ $('sheetTitle').textContent=title;const body=$('sheetBody');body.textContent='';build(body);
+ $('sheet').hidden=false;$('sheetClose').focus();
+}
+function closeSheet(){$('sheet').hidden=true;lastFocus?.focus?.()}
+function openCat(id){
+ const c=CATS.find(x=>x.id===id),r=R();
+ openSheet(`${c.en} · ${c.zh}`,body=>{
+  body.append(el('p','hint',`Pick a scene in ${r.name}. 选一个场景，马上开始对话。`));
+  const g=el('div','opts2');
+  for(const x of SCENES.filter(x=>x.cat===id&&(!x.only||x.only===r.id))){
+   const b=el('button','opt');b.setAttribute('aria-current',x.id===st.scene);
+   b.append(el('b',null,fill(x.en,r)),el('i',null,x.zh),el('small',null,`Talk to: ${x.who}`));
+   b.onclick=()=>{closeSheet();if(x.id!==st.scene){st=Object.assign({region:st.region,scene:x.id},blank());start()}if(innerWidth<820)$('stitle').scrollIntoView({behavior:'smooth'})};
+   g.append(b)}
+  body.append(g);
+ });
+}
+function openCities(){
+ openSheet('Choose a city · 选择城市',body=>{
+  for(const c of ['AU','NZ']){
+   body.append(el('div','grp',c==='AU'?'Australia · 澳大利亚':'New Zealand · 新西兰'));
+   const g=el('div','opts2');
+   for(const x of REGIONS.filter(x=>x.c===c)){
+    const b=el('button','opt');b.setAttribute('aria-current',x.id===st.region);
+    b.append(el('b',null,x.name),el('i',null,x.zh),el('small',null,`${x.card} · ${x.land.replace(/^the /,'')}`));
+    b.onclick=()=>{closeSheet();if(x.id!==st.region){const sc=SCENES.find(y=>y.id===st.scene);st=Object.assign({region:x.id,scene:sc.only&&sc.only!==x.id?'cafe':st.scene},blank());fillVoices();start()}};
+    g.append(b)}
+   body.append(g)}
+ });
+}
+function drawChat(){
+ const c=$('chat');c.textContent='';const who=S().who;
+ for(const mm of st.hist){
+  const ai=mm.role==='ai',w=el('div','m '+(ai?'ai':'me'));
+  w.append(el('div','av',ai?ini(who):'You'.slice(0,1)));
+  const b=el('div','bub');b.append(el('span','nm',ai?who:'You'),document.createTextNode(mm.text));
+  if(ai){const p=el('button','play','Play ▸');p.onclick=()=>speakLine(mm.text,false);b.append(document.createElement('br'),p)}
+  w.append(b);c.append(w);
+ }
+ if(busy){const w=el('div','m ai');w.append(el('div','av',ini(who)));const b=el('div','bub dots');b.innerHTML='<span></span><span></span><span></span>';w.append(b);c.append(w)}
+ c.scrollTop=c.scrollHeight;
+}
+function two(p,en,zh){if(en)p.append(el('p','en',en));if(zh)p.append(el('p','zh',zh))}
+function drawCoach(){
+ const c=$('coach');c.textContent='';
+ $('n1').textContent=st.fixes.filter(f=>!f.good).length;$('n2').textContent=st.praise;$('n3').textContent=st.locals.length;
+ for(const f of [...st.fixes].reverse()){
+  const d=el('div','fx');
+  if(f.good){d.append(el('span','badge b-good','Well said · 说得好'));two(d,f.en,f.zh);if(f.better)d.append(el('p','better',f.better))}
+  else{d.append(el('span','badge b-'+f.type,TYPES[f.type]||'Correction · 纠错'),el('div','said',f.you_said),el('div','better',f.better));two(d,f.en,f.zh)}
+  c.append(d);
+ }
+ if(st.locals.length){const w=el('div','lp');w.append(el('h3',null,'Local phrases · 地道表达'));
+  for(const l of [...st.locals].reverse()){const d=el('div','fx');d.append(el('b',null,l.phrase));two(d,l.en,l.zh);w.append(d)}c.append(w)}
+ if(!st.fixes.length&&!st.locals.length)c.append(el('p','empty','Tap the mic and answer the local. Every line you say gets checked here. 点麦克风回答对方，每一句都会在这里纠错。'));
+}
+function drawAll(){drawHeader();drawChat();drawCoach();setState();$('send').disabled=busy;$('end').disabled=busy||st.hist.length<2;save()}
+function fillVoices(){
+ const sel=$('voice'),prev=sel.value,r=R();sel.textContent='';
+ const all=(window.speechSynthesis?.getVoices?.()||[]).filter(v=>/^en/i.test(v.lang));
+ voices=all;
+ const local=all.filter(v=>v.lang.replace('_','-').toLowerCase()===(r.c==='NZ'?'en-nz':'en-au'));
+ const other=all.filter(v=>!local.includes(v));
+ const grp=(label,list,pre)=>{if(!list.length)return;const g=document.createElement('optgroup');g.label=label;for(const v of list){const o=el('option',null,pre?v[1]:`${v.name} (${v.lang})`);o.value=pre?'c:'+v[0]:'b:'+v.voiceURI;g.append(o)}sel.append(g)};
+ grp(`${r.name} accent · mic stays on`,local);
+ grp('Other English · mic stays on',other);
+ if(!sel.options.length){const o=el('option',null,'Text only');o.value='none';sel.append(o)}
+ if([...sel.options].some(o=>o.value===prev)&&(prev.startsWith('c:')||voiceRegion===r.id))sel.value=prev;
+ voiceRegion=r.id;
+}
+function ignoring(){return speaking||busy||Date.now()<ignoreUntil}
+
+function speakLine(text,auto){
+ const v=$('voice').value,rate=Number($('rate').value);
+ if(v.startsWith('b:')&&window.speechSynthesis){
+  return new Promise(res=>{
+   speechSynthesis.cancel();
+   const u=new SpeechSynthesisUtterance(text);const voice=voices.find(x=>'b:'+x.voiceURI===v);if(voice){u.voice=voice;u.lang=voice.lang}
+   u.rate=rate;speaking=true;setState();
+   const done=()=>{speaking=false;ignoreUntil=Date.now()+700;$('live').textContent='';setState();res()};
+   u.onend=done;u.onerror=done;speechSynthesis.speak(u);
+  });
+ }
+ return Promise.resolve();
+}
+
+function start(){
+ st.hist=[{role:'ai',text:fill(S().open,R())}];
+ $('summary').hidden=true;status('');$('box').value='';base='';
+ drawAll();
+ if(convo)speakLine(st.hist[0].text,true);
+}
+
+function prompt(){
+ const s=S(),r=R(),real=$('level').value==='real';
+ const convoTxt=st.hist.map(m=>(m.role==='ai'?'LOCAL: ':'LEARNER: ')+m.text).join('\n');
+ const nz=r.c==='NZ';
+ return `You run a spoken role-play English lesson for a Chinese-speaking learner (about IELTS 6).
+
+CHARACTER: You are ${fill(s.role,r)}. Speak natural ${nz?'New Zealand (Kiwi)':'Australian'} English exactly as locals in ${r.name} do. Use local words where they fit: ${r.slang}. Local details you may use: transport card "${r.card}", main stop "${r.hub}", landmark ${r.land}. Local facts: ${r.extra}. ${nz?'Never use Australian-only slang such as arvo or servo; Kiwis say "sweet as", "chur", "yeah nah".':''}
+${real?'STYLE: a real busy local. Short, quick lines (1-2 sentences), contractions, casual slang. Like real life, you do not always catch what the learner says: if their line has a pronunciation slip, a wrong word that changes meaning, or is hard to follow, react the way a local really would ("Sorry, a what?", "Come again?", "Did you say large or latte?") instead of guessing, so they must repeat or rephrase. Also, about one turn in five, ask them to clarify or explain something even if it was fine, with a natural reason (noise, unusual word, you want detail).':'STYLE: a patient, clear local. Short lines (1-3 sentences), simple words, a little slang. Only ask them to repeat if the line is truly unclear.'}
+SCENE GOAL: ${fill(s.goal,r)}
+TARGET PHRASES: ${fill(s.phr,r).split('|').join(', ')}
+
+COACHING (about the learner's LAST line only):
+- The line came from speech recognition. A word that looks like a mishearing of a similar-sounding word fitting the context ("skin" for "skim", "Whitefield" for "flat white", "section" for "station", "the same" for "It's Sam", "ship" for "sheep") is a pronunciation problem: type "pronunciation"; explain the sound difference and how to make it (mouth, tongue, ending sound).
+- Otherwise check grammar ("grammar"), wrong word ("word"), and correct-but-unnatural for locals here ("natural").
+- At most 2 corrections, most important first. "better" is a complete sentence they can say back.
+- Each correction has "en": a clear 1-2 sentence explanation in simple English, and "zh": the same explanation in simplified Chinese.
+- No real mistake: empty corrections, praise_en + praise_zh short compliments, and optionally "alternative": a more local way to say it. Never invent a mistake. Ignore punctuation and capitals.
+- local_phrase: one local expression YOU used in character_line, with meaning_en and meaning_zh, or null. Do not repeat: ${st.locals.map(l=>l.phrase).join(', ')||'none yet'}.
+- scene_status "done" only when the scene goal is complete; then character_line wraps up warmly.
+
+CONVERSATION SO FAR:
+${convoTxt}
+
+Reply with JSON only, keys in this order:
+{"character_line":"...","corrections":[{"you_said":"...","better":"...","en":"...","zh":"...","type":"grammar|pronunciation|word|natural"}],"praise_en":"","praise_zh":"","alternative":"","local_phrase":{"phrase":"...","meaning_en":"...","meaning_zh":"..."},"scene_status":"in_progress|done"}`;
+}
+function parseJSON(t){t=String(t||'').replace(/^[^{]*/,'').replace(/[^}]*$/,'');try{return JSON.parse(t)}catch{return null}}
+
+async function send(textIn){
+ clearTimeout(silence);
+ const text=(textIn??$('box').value).trim();
+ if(!text||busy)return;
+ if(!sample){openConnect(null,'Connect an AI first, then send again. Your key stays in this browser only. 请先连接 AI（key 只保存在本浏览器），再发送。');return}
+ $('box').value='';base='';$('live').textContent='';
+ st.hist.push({role:'me',text});busy=true;status('');drawAll();
+ let early=null;
+ try{
+  const out=await streamChat(prompt(),{onText:({text:t})=>{
+   if(early)return;
+   const m=/"character_line"\s*:\s*"((?:[^"\\]|\\.)*)"/.exec(t);
+   if(m){try{early=JSON.parse('"'+m[1]+'"')}catch{early=null}
+    if(early){st.hist.push({role:'ai',text:early});busy=false;drawChat();setState();busy=true;speakLine(early,true)}}
+  }});
+  const r=parseJSON(out?.text)||{};
+  const line=String(r.character_line||early||"Sorry, didn't quite catch that?");
+  const fixes=Array.isArray(r.corrections)?r.corrections.slice(0,2):[];
+  if(fixes.length){for(const f of fixes)st.fixes.push({you_said:String(f.you_said||text),better:String(f.better||''),en:String(f.en||''),zh:String(f.zh||''),type:String(f.type||'grammar')})}
+  else{st.praise++;st.fixes.push({good:true,en:String(r.praise_en||'Nice, no mistakes!'),zh:String(r.praise_zh||'没有错误！'),better:String(r.alternative||'')})}
+  const lp=r.local_phrase;if(lp&&lp.phrase&&!st.locals.some(l=>l.phrase.toLowerCase()===String(lp.phrase).toLowerCase()))st.locals.push({phrase:String(lp.phrase),en:String(lp.meaning_en||''),zh:String(lp.meaning_zh||'')});
+  if(!early){st.hist.push({role:'ai',text:line});busy=false;speakLine(line,true)}
+  busy=false;drawAll();
+  if(r.scene_status==='done'){st.done=true;summary()}
+ }catch(e){
+  busy=false;if(early)st.hist.pop();st.hist.pop();$('box').value=text;drawAll();
+  status(e?.code==='rate_limited'?'Too many requests just now. Wait a moment, then send again.':e?.code==='not_connected'?'Connect an AI first. 请先连接 AI。':e?.code==='bad_key'||e?.code==='no_balance'?ERR[e.code]:e?.code==='access_code'?'Enter the access code in Settings. 请在设置里输入访问码。':e?.code==='upstream_error'||e?.code==='upstream_unreachable'?'The AI model didn\'t answer. Check the API key, model name and balance. 模型没有回应，请检查 API key、模型名和余额。':'Something went wrong. Your line is back in the box: press Send to try again.');
+ }
+}
+
+function summary(){
+ const fixes=st.fixes.filter(f=>!f.good),turns=st.hist.filter(m=>m.role==='me').length;
+ const s=$('summary');s.textContent='';
+ s.append(el('h3',null,'Scene complete · '+fill(S().en,R())),el('div','big',(turns?Math.round(st.praise/turns*100):0)+'%'));
+ s.append(el('div',null,`${st.praise} of ${turns} lines with no mistakes · ${fixes.length} corrections · ${st.locals.length} local phrases`));
+ const t={};for(const f of fixes)t[f.type]=(t[f.type]||0)+1;
+ const top=Object.entries(t).sort((a,b)=>b[1]-a[1])[0];
+ if(top)s.append(el('div','note',`Focus next: ${TYPES[top[0]]||top[0]} (${top[1]})`));
+ s.hidden=false;s.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function armSilence(){
+ clearTimeout(silence);
+ silence=setTimeout(()=>{const t=$('box').value.trim();if(convo&&t&&!ignoring())send(t)},Number($('pause').value));
+}
+
+$('talk').onclick=()=>{
+ if(!dict){status('Voice input works in Chrome, Edge or Safari. You can type instead. 语音需要 Chrome、Edge 或 Safari。');return}
+ if(convo){convo=false;clearTimeout(silence);dict.stop().catch(()=>{});window.speechSynthesis?.cancel();tts?.stop?.();setState();return}
+ convo=true;
+ dict.start().catch(e=>{convo=false;setState();status(String(e?.code||e).includes('not_granted')?'Microphone was declined. You can type instead.':"Couldn't start the microphone. Try again.")});
+ setState();
+ const last=st.hist.at(-1);
+ if(st.hist.length===1&&last?.role==='ai'&&$('voice').value.startsWith('b:'))speakLine(last.text,true);
+};
+$('send').onclick=()=>send();
+$('box').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$('restart').onclick=()=>{st=Object.assign({region:st.region,scene:st.scene},blank());start()};
+$('end').onclick=summary;
+$('cityBtn').onclick=openCities;
+$('change').onclick=()=>openCat(S().cat);
+$('sheetClose').onclick=closeSheet;
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
+
+function boot(data){
+ if(data&&REGIONS.some(r=>r.id===data.region)&&SCENES.some(s=>s.id===data.scene&&(!s.only||s.only===data.region)))st=Object.assign(st,data);
+ fillVoices();
+ if(!st.hist.length)start();else drawAll();
+}
+let saved={};try{saved=JSON.parse(localStorage.getItem('le-state')||'{}')}catch{}
+boot(saved);
+try{speechSynthesis.onvoiceschanged=fillVoices}catch{}
+
+const API={code:'',cfg:{presets:[],server:null},own:null};
+try{API.code=localStorage.getItem('le-code')||'';API.own=JSON.parse(localStorage.getItem('le-ai')||'null')}catch{}
+const P=id=>API.cfg.presets.find(p=>p.id===id);
+function saveOwn(o){API.own=o;try{o?localStorage.setItem('le-ai',JSON.stringify(o)):localStorage.removeItem('le-ai')}catch{}aiState()}
+function ready(){return !!(API.own&&API.own.key)||!!API.cfg.server}
+function aiState(){
+ const b=$('aiBtn'),o=API.own;sample=ready()?true:null;
+ if(o&&o.key){b.textContent=`AI: ${P(o.provider)?.name||o.provider} ✓`;b.className='chip aib on'}
+ else if(API.cfg.server){b.textContent=`AI: ${API.cfg.server.name} (site)`;b.className='chip aib on'}
+ else{b.textContent='Connect AI · 连接 AI';b.className='chip aib off'}
+ $('codeRow').hidden=!(API.cfg.server&&API.cfg.server.needsCode&&!(o&&o.key));
+}
+async function streamChat(p,{onText}){
+ const r=await fetch('api/chat',{method:'POST',headers:{'Content-Type':'application/json','x-access-code':API.code},body:JSON.stringify({prompt:p,own:API.own&&API.own.key?API.own:null})});
+ if(!r.ok){let e={};try{e=await r.json()}catch{}const err=new Error(e.error||'http_'+r.status);err.code=e.error||'http';throw err}
+ const rd=r.body.getReader(),dec=new TextDecoder();let text='';
+ for(;;){const {done,value}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});onText?.({text})}
+ return {text};
+}
+const ERR={bad_key:'This key was rejected. Check you copied all of it. key 不对，请检查是否复制完整。',no_balance:'The account has no balance. Top up on the provider\'s site. 余额不足，请先去官网充值。',bad_model:'Model name not found. Check the model ID. 找不到这个模型，请检查模型名。',no_model:'Enter the model ID. 请填写模型名。',upstream_unreachable:'Can\'t reach this AI service from here. 连不上这个 AI 服务。',upstream_error:'The AI service returned an error. Try again later. AI 服务出错，请稍后再试。',rate_limited:'Too many tries. Wait a bit. 太频繁了，请稍等。'};
+function openConnect(id,note){
+ openSheet('Connect your AI · 连接你的 AI',body=>{
+  if(!id){
+   body.append(el('p','hint',note||'Use your own AI account. Your key stays in this browser only, never on our server. 用你自己的 AI 账号，key 只保存在这个浏览器里。'));
+   const g=el('div','opts2');
+   for(const p of API.cfg.presets){const b=el('button','opt');b.setAttribute('aria-current',API.own?.provider===p.id);
+    b.append(el('b',null,p.name),el('i',null,p.oauth?'One-click connect · 一键授权':'Paste a key · 粘贴 key'),el('small',null,API.own?.provider===p.id?'Connected ✓ 已连接':p.oauth?'Many models, incl. DeepSeek':'Get a key on their website'));
+    b.onclick=()=>openConnect(p.id);g.append(b)}
+   if(API.cfg.server){const b=el('button','opt');b.setAttribute('aria-current',!API.own);b.append(el('b',null,'Use the site\'s AI'),el('i',null,'网站提供的 AI'),el('small',null,`${API.cfg.server.name}${API.cfg.server.needsCode?' · access code needed':''}`));b.onclick=()=>{saveOwn(null);closeSheet()};g.append(b)}
+   body.append(g);
+   if(API.own){const d=el('button','btn');d.textContent='Disconnect · 断开当前 AI';d.style.marginTop='14px';d.onclick=()=>{saveOwn(null);openConnect()};body.append(d)}
+   return;
+  }
+  const p=P(id),cur=API.own?.provider===id?API.own:null;
+  const back=el('button','back','‹ All providers · 返回');back.onclick=()=>openConnect();body.append(back);
+  body.append(el('h3',null,p.name));
+  const f=el('div','form'),msg=el('p','msg2');
+  const step=(n,build)=>{const s=el('div','step');s.append(el('span','n',String(n)));const c=el('div','c');build(c);s.append(c);f.append(s)};
+  const model=document.createElement('input');model.placeholder=p.needsModel?'Model ID, e.g. from the console 控制台里的模型 ID':'Model';model.value=cur?.model||p.model||'';
+  if(p.oauth){
+   step(1,c=>{c.append(el('p','note2','Sign in to OpenRouter and tap Authorize. You\'ll come straight back here. 登录 OpenRouter 点授权，会自动跳回来。'));const go=el('button','btn main','Connect with OpenRouter · 一键授权');go.onclick=()=>startOAuth(model.value.trim()||p.model);c.append(go)});
+   step(2,c=>{c.append(el('p','note2','Model (optional) 模型（可选）'));const r=el('div','row2');r.append(model);c.append(r)});
+  }else{
+   step(1,c=>{c.append(el('p','note2',`Open ${p.name}, sign in, create an API key and copy it. 打开官网，登录后创建并复制 API key。`));const a=el('a','go',`Open ${p.name} ↗`);a.href=p.keyPage;a.target='_blank';a.rel='noopener';c.append(a)});
+   const key=document.createElement('input');key.type='password';key.placeholder='Paste your API key 粘贴 API key';key.autocomplete='off';key.value=cur?.key||'';
+   step(2,c=>{c.append(el('p','note2','Come back and paste it. 回来粘贴。'));const r=el('div','row2');const pb=el('button','btn','Paste · 粘贴');
+    pb.onclick=async()=>{try{key.value=(await navigator.clipboard.readText()).trim();msg.textContent='';if(key.value&&(!p.needsModel||model.value.trim()))test.click()}catch{msg.className='msg2 bad';msg.textContent='Couldn\'t read the clipboard. Paste into the box with Ctrl/Cmd+V. 请手动粘贴到框里。';key.focus()}};
+    r.append(key,pb);c.append(r)});
+   step(3,c=>{c.append(el('p','note2',p.needsModel?'Model ID (required for this provider) 模型 ID（必填）':'Model (you can keep the default) 模型（可保持默认）'));const r=el('div','row2');r.append(model);c.append(r)});
+   const test=el('button','btn main','Test and save · 测试并保存');
+   test.onclick=async()=>{const o={provider:id,key:key.value.trim(),model:model.value.trim()||p.model};
+    if(!o.key){msg.className='msg2 bad';msg.textContent='Paste your key first. 请先粘贴 key。';return}
+    if(!o.model){msg.className='msg2 bad';msg.textContent=ERR.no_model;return}
+    test.disabled=true;msg.className='msg2';msg.textContent='Testing… 测试中…';
+    try{const r=await fetch('api/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({own:o})});const j=await r.json();
+     if(j.ok){saveOwn(o);msg.className='msg2 ok';msg.textContent='Connected ✓ 已连接，可以开始练了！';setTimeout(closeSheet,900)}
+     else{msg.className='msg2 bad';msg.textContent=ERR[j.error]||('Error '+(j.status||''))}
+    }catch{msg.className='msg2 bad';msg.textContent='Can\'t reach the server. 连不上服务器。'}
+    test.disabled=false};
+   f.append(test);
+  }
+  f.append(msg);body.append(f);
+ });
+}
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function startOAuth(model){
+ const v=b64u(crypto.getRandomValues(new Uint8Array(32)));
+ const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+ try{sessionStorage.setItem('le-pkce',JSON.stringify({v,model}))}catch{}
+ const cb=location.origin+location.pathname;
+ location.href=`https://openrouter.ai/auth?callback_url=${encodeURIComponent(cb)}&code_challenge=${ch}&code_challenge_method=S256`;
+}
+async function finishOAuth(){
+ const q=new URLSearchParams(location.search),code=q.get('code');if(!code)return;
+ let pk=null;try{pk=JSON.parse(sessionStorage.getItem('le-pkce')||'null');sessionStorage.removeItem('le-pkce')}catch{}
+ history.replaceState(null,'',location.pathname);
+ if(!pk){status('Connection expired. Try Connect AI again. 授权已过期，请重新连接。');return}
+ status('Connecting to OpenRouter… 正在连接…');
+ try{const r=await fetch('api/openrouter-exchange',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,verifier:pk.v})});const j=await r.json();
+  if(j.key){saveOwn({provider:'openrouter',key:j.key,model:pk.model||P('openrouter')?.model});status('Connected to OpenRouter ✓ 已连接，可以开始练了！')}
+  else status('OpenRouter connection failed. Try again. 连接失败，请重试。')}
+ catch{status('OpenRouter connection failed. Try again. 连接失败，请重试。')}
+}
+function makeDict(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+ let rec=null,want=false,cs=()=>{},cp=()=>{},cf=()=>{};
+ const make=()=>{rec=new SR();rec.lang=R().c==='NZ'?'en-NZ':'en-AU';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)cf({text:x[0].transcript.trim()});else interim+=x[0].transcript}if(interim)cp({text:interim.trim()})};
+  rec.onstart=()=>cs({state:'listening'});
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;status('Microphone or speech service not available in this browser. Try Edge or Safari, or type instead. 语音识别不可用，可换 Edge/Safari 或打字。')}else if(e.error==='network'){want=false;status('Speech recognition needs a network service this browser can reach. In mainland China try Edge or Safari, or type. 语音识别连不上，国内请试 Edge/Safari，或直接打字。')}};
+  rec.onend=()=>{if(want){try{rec.start();return}catch{}}cs({state:'idle',reason:'viewer_stopped'})}};
+ return{start(){want=true;make();try{rec.start();return Promise.resolve()}catch(e){want=false;return Promise.reject(e)}},stop(){want=false;try{rec?.stop()}catch{}return Promise.resolve()},onState:f=>{cs=f},onPartial:f=>{cp=f},onFinal:f=>{cf=f}};
+}
+(async()=>{
+ try{const r=await fetch('api/config');API.cfg=await r.json()}catch{status('Can\'t reach the server. Is node server.js running? 连不上服务器，请确认 node server.js 正在运行。')}
+ $('aiBtn').onclick=()=>openConnect();
+ $('code').oninput=()=>{API.code=$('code').value.trim();try{localStorage.setItem('le-code',API.code)}catch{}};$('code').value=API.code;
+ aiState();await finishOAuth();
+ if(!ready())status('Tap "Connect AI" to use your own DeepSeek, Doubao, Qwen or OpenRouter account. 先点"连接 AI"接入你自己的 AI 账号。');
+ fillVoices();
+ dict=makeDict();
+ if(!dict){$('talk').disabled=true;$('state').textContent='Voice input needs Chrome, Edge or Safari. Type below. 请用 Chrome/Edge/Safari，或在下面打字。';return}
+ dict.onState(({state,reason})=>{
+  listening=state==='listening';
+  if(!listening&&convo&&!speaking){
+   const t=$('box').value.trim();if(t&&!busy)send(t);
+   if(reason==='viewer_stopped'||reason==='hidden'){convo=false;status(reason==='hidden'?'Mic paused while the page was hidden. Tap Start talking to continue.':'')}
+   else dict.start().catch(()=>{convo=false;setState();status('Mic stopped. Tap "Start talking" to continue. 麦克风停了，点按钮继续。')});
+  }
+  setState();
+ });
+ dict.onPartial(({text})=>{if(ignoring()){return}$('box').value=base+text;$('live').textContent='🎙 '+text;armSilence()});
+ dict.onFinal(({text})=>{if(ignoring()){return}base=base+text+' ';$('box').value=base;$('live').textContent='';armSilence()});
+})();
+}
+</script>
+</body>
+</html>
